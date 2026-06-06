@@ -1,0 +1,99 @@
+<Window x:Class="demo.Features.Auth.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Полесье — Авторизация"
+        Width="500" Height="620"
+        MinWidth="400" MinHeight="550"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="ООО Молочный комбинат «Полесье»"
+                   FontSize="16"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,15"/>
+
+        <StackPanel Grid.Row="1" Margin="0,0,0,10">
+            <TextBlock Text="Логин:" Margin="0,0,0,4"/>
+            <TextBox Text="{Binding Login, UpdateSourceTrigger=PropertyChanged}"
+                     FontSize="14"
+                     Padding="4"
+                     TabIndex="0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Margin="0,0,0,15">
+            <TextBlock Text="Пароль:" Margin="0,0,0,4"/>
+            <PasswordBox x:Name="PasswordBox"
+                         PasswordChanged="PasswordBox_OnPasswordChanged"
+                         FontSize="14"
+                         Padding="4"
+                         TabIndex="1"/>
+        </StackPanel>
+
+        <GroupBox Grid.Row="3"
+                  Header="Соберите изображение из фрагментов"
+                  Margin="0,0,0,10">
+            <StackPanel HorizontalAlignment="Center">
+                <ItemsControl ItemsSource="{Binding CaptchaCells}"
+                              Margin="0,10,0,5"
+                              Width="280"
+                              Height="280">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Rows="2" Columns="2"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderThickness="2"
+                                    BorderBrush="{Binding BorderBrush}"
+                                    Background="White"
+                                    Margin="2"
+                                    Cursor="Hand">
+                                <Border.InputBindings>
+                                    <MouseBinding Gesture="LeftClick"
+                                                  Command="{Binding DataContext.SelectCaptchaCellCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                  CommandParameter="{Binding Index}"/>
+                                </Border.InputBindings>
+                                <Image Source="{Binding Image}" Stretch="Fill"/>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Text="{Binding CaptchaStatusText}"
+                           HorizontalAlignment="Center"
+                           FontSize="12"
+                           Foreground="{Binding CaptchaStatusBrush}"
+                           Margin="0,5,0,0"/>
+            </StackPanel>
+        </GroupBox>
+
+        <Button Grid.Row="4"
+                Content="Войти"
+                FontSize="14"
+                Padding="10,6"
+                Height="36"
+                Command="{Binding LoginCommand}"
+                IsDefault="True"
+                TabIndex="2"/>
+
+        <TextBlock Grid.Row="5"
+                   Text="{Binding StatusText}"
+                   Foreground="{Binding StatusBrush}"
+                   TextWrapping="Wrap"
+                   Margin="0,10,0,0"
+                   HorizontalAlignment="Center"
+                   FontSize="13"/>
+    </Grid>
+</Window>
